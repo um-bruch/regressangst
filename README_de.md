@@ -5,7 +5,7 @@
 [![Think Tank: Um:bruch](https://img.shields.io/badge/Think%20Tank-Um%3Abruch-8A2BE2.svg)](https://um-bruch.org)
 [![llms.txt](https://img.shields.io/badge/llms.txt-indexiert-green.svg)](llms.txt)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Tests-2%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-3%20passed-brightgreen.svg)](tests/)
 
 [English documentation](README.md) | [Deutsche Dokumentation](README_de.md)
 
@@ -20,9 +20,17 @@
 
 > **Um:bruch — Denkfabrik für gesellschaftlichen Wandel**
 >
-> **Status: Working Paper / multiperspektivische Bestandsaufnahme mit Pilot-Charakter** — v0.22, April 2026 | CC BY 4.0
+> **Status: Working Paper / multiperspektivische Bestandsaufnahme mit Pilot-Charakter** — v0.22 (in Überarbeitung zu v0.23), April 2026 | CC BY 4.0
 >
 > Dieses Projekt ist ein laufendes Forschungsvorhaben. Die Befunde basieren auf öffentlich zugänglichen Quellen und KI-gestützter Analyse, nicht auf eigener Primärerhebung. Alle Ergebnisse sind vorläufig und werden laufend aktualisiert. Eine Einreichung bei einem Peer-Review-Journal ist noch nicht erfolgt. Wir veröffentlichen als Working Paper, um Transparenz über den Forschungsprozess herzustellen und Feedback zu ermöglichen.
+
+> [!WARNING]
+> **Revisionshinweis (`v0.22` → `v0.23` in Arbeit, Prüfphasen R1–R3 abgeschlossen):**
+> Die derzeit im Ordner `pdf/` archivierten `v0.22`-PDFs spiegeln einen Vor-Audit-Entwurf wider, der aktuell im Rahmen von `Phase R4` zu `v0.23` überarbeitet wird. In den Prüfphasen `R1`–`R3` wurden mehrere `v0.22`-Zahlen mathematisch widerlegt oder abgelöst und **dürfen nicht mehr als gültige Schätzwerte zitiert werden**:
+> - **„Faktor ~500×“ (`Definitionsdivergenz`):** Widerlegt (`ST001-K1`) wegen Dimensionsbruch zwischen Verfahrensquote pro Arztjahr und personenbezogener Netto-Inzidenz; wird in `v0.23` durch ein geschichtetes 5-Ebenen-Ledger ersetzt.
+> - **Homogene Poisson-Extrapolation (`57 %/Jahr`, `60–99 % in 3 Jahren`) & Ribbat-Deutung (`72 %`):** Widerlegt/präzisiert (`ST001-K1`, `ST001-K2`). Homogenes Poisson ignoriert Überdispersion (Negativ-Binomial $r = 0{,}5$ ergibt `40,4 %` statt `59,7 %`). Am gültigen Nenner (`N = 770`: `n = 399` Hausärzte, `n = 371` Orthopäden) beträgt die Lebenszeit-Regresserfahrung bei Ribbat et al. (2023) `294/399 = 73,68 %`; der Wert `72 %` für emotionale Belastung war eine Subgruppenquote unter Betroffenen gegenüber `52,15 %` unkonditionaler Gesamtprävalenz.
+> - **„35 / 40 / 25 %“-Doppelfunktions-Partition:** Abgelöst/zurückgezogen (`ST001-K4`) zugunsten der validierten 2-Faktoren-Defensive-Medicine-Scale (Positive/Assurance vs. Negative/Avoidance; Goetz et al. 2024, `N = 413`).
+> - **Makro-Folgekostenrahmen (`0,9–1,7 Mrd. EUR/Jahr`) sowie PDF-Artefakte (`125 Todesfälle`, `6.230 Hospitalisierungen`):** Widerlegt/deklassiert (`ST001-K3`) wegen Summeninkonsistenz (`[7, 8] + [10, 19] = [17, 27]` Mrd. EUR statt `7–17` Mrd. EUR) und fehlender kausaler Identifikation. Wissenschaftliche Untergrenze ist Null-Attribution (`0 EUR / 0 Todesfälle`), ergänzt um eine mikrofundierte Primärkosten-Untergrenze für Assurance-Verhalten (`≥ 36,59 Mio. EUR/Jahr`, CI-Low `32,78 Mio. EUR/Jahr`, Goetz et al. 2024). Unter Cumulative Prospect Theory (`ST001-K5`) beträgt die Wohlfahrts-Destruktions-Quote `WDR ≈ 900×`.
 
 ---
 
@@ -43,13 +51,13 @@
 
 Suchkontext: `Regressangst`, `Wirtschaftlichkeitsprüfung`, `ST-001`, `PP-003`, `Regress-Transparenzportal`, `ärztliche Regressangst`, `Um:bruch Regress-Melder`.
 
-## Systemarchitektur & Definitionsdivergenz
+## Systemarchitektur & Schichtenmodell
 
 ```mermaid
 graph TD
-    A["Statistische Datenquellen<br>(BMG / GKV-SV / KV Bayern)"] --> B["Drei-Schichten-Modell der Regressangst"]
+    A["Statistische Datenquellen<br>(BMG / GKV-SV / KV Bayern)"] --> B["Schichtenmodell der Regressangst"]
 
-    subgraph Schichten ["Definitionsdivergenz (Faktor 500x)"]
+    subgraph Schichten ["Schichtenstruktur (5-Ebenen-Ledger in v0.23)"]
         B --> C1["Schicht 1: Offizielle Statistik<br>(&lt;100 Rechtskräftige/Jahr, 0.065%)"]
         B --> C2["Schicht 2: Formale Anträge<br>(Auffälligkeitsprüfungen V1)"]
         B --> C3["Schicht 3: Einzelfallprüfungen V2<br>(~47.000 Verfahren/Jahr, ~30% Betroffenheit)"]
@@ -69,52 +77,52 @@ graph TD
 
 ## Forschungsfrage
 
-Das deutsche Wirtschaftlichkeitsprüfsystem (§§ 106 ff. SGB V) erzeugt eine Regressangst unter Vertragsärzten, deren Folgekosten die durchgesetzten Regresse nach Modellrechnung um das 100- bis 1.000-fache übersteigen könnten.
+Das deutsche Wirtschaftlichkeitsprüfsystem (§§ 106 ff. SGB V) erzeugt eine Regressangst unter Vertragsärzten, deren Defensivmedizin-Kosten die durchgesetzten Regresse deutlich übersteigen können (vgl. den Revisionshinweis oben zur mikrofundierten Assurance-Untergrenze und zur CPT-Wohlfahrts-Destruktions-Quote).
 
-Die offizielle Regressquote liegt „unter 1 %" — dennoch berichten 72 % der Hausärzte, mindestens einmal einen Regress erlebt zu haben (Ribbat et al. 2023, n=770, TU München). **Was passiert im System, das beides zugleich produziert?**
+Die offizielle Regressquote liegt „unter 1 %" — dennoch berichten `294/399` (`73,68 %`) der befragten Hausärzte, mindestens einmal einen Regress erlebt zu haben (Ribbat et al. 2023, gültiges `N=770` aus Hausärzten und Orthopäden, TU München). **Was passiert im System, das beides zugleich produziert?**
 
-## Zentrale Befunde (vorläufig)
+## Zentrale Befunde (vorläufig — `v0.22`-Entwurf in Überarbeitung zu `v0.23`)
 
-Diese Befunde basieren auf der Analyse öffentlich zugänglicher Daten und Literatur. Sie werden gegen den **MASTER-CORE** (`recherche/MASTER-CORE.md`) abgeglichen, der als paperübergreifender Referenzrahmen dient.
+Diese Befunde basieren auf der Analyse öffentlich zugänglicher Daten und Literatur. Sie werden gegen den **MASTER-CORE** (`recherche/MASTER-CORE.md`) abgeglichen, der als paperübergreifender Referenzrahmen dient. In den Prüfphasen `R1`–`R3` abgelöste Kennzahlen sind im Revisionshinweis oben ausgewiesen.
 
-1. **Definitionsdivergenz (originär):** „Unter 1 %" und „72 %" sind kein Widerspruch — sie messen verschiedene Dinge. Der Begriff „Regress" wird auf drei Schichten definiert: Schicht 1 (<100/Jahr, nur V1, rechtskräftig, 0,065 %) vs. Schicht 3 (ca. 47.000 V2-Verfahren/Jahr laut BMG GVSG 2024, ~30 %). **Faktor ~500×.** Die Diskrepanz ist kein Wahrnehmungsfehler der Ärzte, sondern ein Messproblem der Statistik. Nach Prior-Art-Check originär.
+1. **Definitionsdivergenz / 5-Ebenen-Ledger:** „Unter 1 %" und „73,68 %" sind kein Widerspruch — sie messen verschiedene statistische Größen über unterschiedliche Ebenen (rechtskräftige V1-Festsetzungen vs. V2-Einzelfallprüfungen vs. kumulative Lebenszeit-Befragungsinzidenz). Die frühere Einzelkennzahl „Faktor ~500×“ aus `v0.22` wird in `v0.23` durch ein geschichtetes 5-Ebenen-Ledger abgelöst (`ST001-K1`).
 
 2. **V1-Schutzstufenmodell:** Die Auffälligkeitsprüfung (V1) ist fairer als in der öffentlichen Debatte dargestellt (Anhörung, Beratung, Karenzzeit, Deckel 25.000 EUR). Die 99,7 %-Verwerfungsrate ist kein Systemversagen, sondern ein funktionierendes Schutzmodell.
 
 3. **V2a/V2b-Differenzierung:** Die Einzelfallprüfung (V2) zerfällt in V2a (Unwirtschaftlichkeit, medizinische Verteidigung möglich) und V2b (Formfehler, medizinisch irrelevant, keine Heilung, kein Beratungsschutz). Der Zertifikatsfehler gilt in voller Schärfe nur für V2b.
 
-4. **Doppelfunktion (originär):** ~35 % der V2-Prüfungen codieren medizinische Evidenz als Formregeln (Kategorie A: Biosimilar-Pflicht, AM-RL). ~40 % sind reine Formalkontrolle (Kategorie B). Das System hat zwei parallele Evidenzkanäle: CME (edukativ, vor Fehler) vs. V2 (punitiv, nach Fehler) — ohne Verbindung. Nach Prior-Art-Check originär.
+4. **Defensivmedizin-Taxonomie (löst `35/40/25 %` aus `v0.22` ab):** Das System hat zwei parallele Evidenzkanäle — CME (edukativ, vor Fehler) vs. V2 (punitiv, nach Fehler) — ohne Verbindung. Die vorläufige `35/40/25 %`-Schätzung aus `v0.22` wurde zurückgezogen (`ST001-K4`) und für `v0.23` durch die validierte 2-Faktoren-Defensive-Medicine-Scale (Positive/Assurance vs. Negative/Avoidance; Goetz et al. 2024, `N=413`) ersetzt.
 
-5. **Empirische Bestätigung:** Bayern: 13.332 festgesetzte Regresse (2024) bei ~24.000 Ärzten, Durchschnitt 334 EUR, ~70 % Bagatelle (SpiFa). Poisson-Modell (λ=0,85) ergibt 57 %/Jahr Betroffenheit — Ribbats 72 % sind rechnerisch plausibel.
+5. **Empirische Daten & Überdispersion:** Bayern: 13.332 festgesetzte Regresse (2024) bei ~24.000 Ärzten, Durchschnitt 334 EUR, ~70 % Bagatelle (SpiFa). Da das Prüfgeschehen stark überdispergiert ist, ist die homogene Poisson-Extrapolation aus `v0.22` (`57 %/Jahr`) mathematisch unhaltbar (`ST001-K1`).
 
 ## Einschränkungen und offene Fragen
 
 - Die Studie ist eine **Sekundäranalyse** — keine eigene Primärerhebung. Alle Daten stammen aus öffentlichen Quellen.
-- Die Prozentanteile der Doppelfunktion (35/40/25 %) sind **Schätzungen**, nicht empirisch gemessen.
-- Die Folgekostenrechnung (0,9–1,7 Mrd. EUR/Jahr) beruht auf **Szenario-Annahmen** mit transparenten Parametern.
+- Die `v0.22`-PDFs enthalten Aussagen, die in den **Prüfphasen R1–R3 widerlegt oder deklassiert** wurden (`Faktor 500x`, homogenes Poisson `57 %/Jahr` und `60–99 %`, `35/40/25 %`-Partition, `0,9–1,7 Mrd. EUR/Jahr`, `125 Todesfälle`, `6.230 Hospitalisierungen`); aktualisierte PDFs folgen mit `v0.23` (`Phase R4`).
+- Bei strenger kontrafaktischer Identifikation bleibt **Null-Attribution (`0 EUR / 0 Todesfälle`)** die kausale Untergrenze für Makroschäden (`ST001-K3`), ergänzt um eine mikrofundierte Primärkosten-Untergrenze für Assurance-Verhalten von `≥ 36,59 Mio. EUR/Jahr` (Goetz et al. 2024).
 - Der kausale Schluss „Prüfdruck → Unterversorgung" ist **nicht empirisch geschlossen** (Ribbat misst Selbstbericht, nicht Versorgungsergebnisse).
 - Eine unabhängige **Replikation** der Ribbat-Befunde steht aus.
-- 9 **IFG-Anfragen** sind eingereicht (Frist ~10.05.2026) und könnten die Datenlage wesentlich verändern.
+- **9 IFG-Anfragen** sind eingereicht und könnten die Datenlage wesentlich verändern.
 
 ## Dokumente
 
-### Wissenschaftliche Publikationen (in `paper/` und `pdf/`)
+### Wissenschaftliche Publikationen (in `paper/` und `pdf/`, Vor-Audit-Stand `v0.22` — siehe Revisionshinweis)
 
 | Dokument | Version | Seiten | Beschreibung |
 |----------|---------|--------|--------------|
-| **ST-001** | v0.22 | 104 | Hauptstudie mit 7 Teilen + Gegenposition + Schlusskapitel + Anhängen. P0/P1/P2-Review und PDF-Kommentarrunden umgesetzt. |
-| **ST-001 ES (DE)** | v1.3 | 16 | Executive Summary mit Asymmetrie-Subsection, aktualisierter Regressquoten-Bandbreite und KNV-Tabelle (15 Maßnahmen inkl. Versorgungsprüfung) |
-| **ST-001 ES (EN)** | v1.3 | 16 | English executive summary synchronized with ST-001 v0.22 |
-| **PP-003** | v3.1 | 40 | Konzeptpapier: Regress-Transparenzportal mit Forderungskatalog, Trägerschaftsszenarien und aktualisierter Kostenkalkulation |
+| **ST-001** | v0.22 | 104 | Vor-Audit-Arbeitsentwurf (7 Teile, Gegenposition, Schlusskapitel, Anhänge); in Überarbeitung zu `v0.23`. |
+| **ST-001 ES (DE)** | v1.3 | 16 | Vor-Audit-Kurzfassung deutsch auf Stand `v0.22`; in Überarbeitung zu `v0.23`. |
+| **ST-001 ES (EN)** | v1.3 | 16 | Vor-Audit-Kurzfassung englisch auf Stand `v0.22`; in Überarbeitung zu `v0.23`. |
+| **PP-003** | v3.1 | 38 | Konzeptpapier: Regress-Transparenzportal mit Forderungskatalog, Trägerschaftsszenarien und Kostenkalkulation |
 
-### Struktur der Hauptstudie (ST-001)
+### Struktur der Hauptstudie (ST-001, Ausgangsbasis `v0.22`)
 
 | Teil | Inhalt | Methode |
 |------|--------|---------|
 | I | Historische Schichtung (Container-Genealogie 1989–2026) | Gesetzeshistorik, BT-Drucksachen |
 | II | Rechtsdogmatische Lücke (Zertifikatsfehler, V2a/V2b) | BSG-Analyse, Normexegese |
-| III | Verhaltensökonomie (Ribbat, Spieltheorie, Poisson) | Sekundäranalyse, Modellierung |
-| IV | Folgekosten (0,9–1,7 Mrd. EUR Szenario) | Dreistufenmodell, Hochrechnung |
+| III | Verhaltensökonomie (Ribbat, Spieltheorie; Poisson-Modell in `R1` abgelöst) | Sekundäranalyse, Modellierung |
+| IV | Folgekosten (`v0.22`-Makrorahmen in `R2` deklassiert; `v0.23` nutzt Null-Untergrenze + Assurance-Floor) | Dreistufenmodell, Mikrofundierung |
 | V | Institutionelles Schweigen (GKV-SV, Public Choice) | Dokumentenanalyse |
 | VI | Internationaler Vergleich (FR, CH, UK, NL) | Komparatistik |
 | VII | Lösungsraum (14 Maßnahmen, KNV-Ranking) | Kosten-Nutzen-Analyse |
@@ -140,7 +148,9 @@ Diese Befunde basieren auf der Analyse öffentlich zugänglicher Daten und Liter
 
 ### Forschungsdesign
 
-KI-gestützter Multi-Stream-Analyseprozess (April 2026, ~60–80 Stunden Mensch+KI). Vier Modelle arbeitsteilig: Claude Opus 4.6 (Primäranalyse), Copilot GPT-4o (Konzeptschärfung), Gemini Deep Research (Theorierahmen), Mensch (Steuerung, Richtungsentscheidungen).
+KI-gestützter Multi-Stream-Analyseprozess (April 2026). Vier Modelle arbeitsteilig: Claude Opus 4.6 (Primäranalyse), Copilot GPT-4o (Konzeptschärfung), Gemini Deep Research (Theorierahmen), Mensch (Steuerung, Richtungsentscheidungen).
+
+*Idee & Abnahme: Geiger · Textassistenz: LLM-gestützt.*
 
 ### Besonderheiten
 
@@ -159,7 +169,7 @@ KI-gestützter Multi-Stream-Analyseprozess (April 2026, ~60–80 Stunden Mensch+
 
 ## Lizenz & Zitierweise
 
-CC BY 4.0 — Um:bruch (2026): *Regressangst — Systemtheoretische Aufarbeitung der Wirtschaftlichkeitsprüfung (§§ 106 ff. SGB V)*. Working Paper ST-001, v0.22. URL: <https://github.com/um-bruch/regressangst>.
+CC BY 4.0 — Um:bruch (2026): *Regressangst — Systemtheoretische Aufarbeitung der Wirtschaftlichkeitsprüfung (§§ 106 ff. SGB V)*. Working Paper ST-001, v0.22 (in Überarbeitung zu v0.23). URL: <https://github.com/um-bruch/regressangst>.
 
 Dritthersteller-Lizenzen und Dependency-Inventur: [`THIRD_PARTY_LICENSES.txt`](THIRD_PARTY_LICENSES.txt).
 
