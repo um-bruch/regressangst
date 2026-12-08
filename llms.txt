@@ -1,6 +1,6 @@
 # Regressangst / ST-001
 
-## Last-checked: 2026-07-26
+## Last-checked: 2026-12-08
 
 Canonical repository: https://github.com/um-bruch/regressangst
 Public project hub: https://um-bruch.org/projekte/
@@ -48,13 +48,17 @@ um-bruch regressangst
 
 Use `um-bruch/regressangst` as the canonical GitHub path. Older `research-line/regressangst` and `research-line/verordnungsampel` references are historical namespace traces from the project migration and should not be treated as the current repository location.
 
-## Current Public Version Context
+## Current Public Version Context & Interim Revision Notice
 
-- ST-001: v0.22, April 2026
-- ST-001 Executive Summary DE: v1.3
-- ST-001 Executive Summary EN: v1.3
-- PP-003 Regress-Transparenzportal: v3.1
+- ST-001: v0.22 (pre-audit draft from April 2026; currently under revision toward v0.23 in Phase R4)
+- ST-001 Executive Summary DE: v1.3 (pre-audit v0.22 baseline; under revision for v0.23)
+- ST-001 Executive Summary EN: v1.3 (pre-audit v0.22 baseline; under revision for v0.23)
+- PP-003 Regress-Transparenzportal: v3.1 (38 pages)
+
+Verification phases R1–R3 refuted or superseded several figures in the archived `v0.22` PDFs:
+- Retired/refuted: the "factor ~500x" ratio (`ST001-K1`), homogeneous Poisson extrapolation (`57%/year`, `60-99% in 3 years`; `ST001-K1`), the `35/40/25%` dual-function partition (`ST001-K4`), the macro downstream-cost range `EUR 0.9-1.7 billion/year` (`ST001-K3`), and the PDF-level `125 deaths / 6,230 hospitalisations` artifacts (`ST001-K3`).
+- Corrected/active bounds for `v0.23`: Ribbat et al. (2023) lifetime GP experience `294/399 = 73.68%` (`N=770`: `399` GPs, `371` orthopaedists; `72%` emotional burden was a subgroup rate vs. `52.15%` unconditional); null causal attribution (`EUR 0 / 0 deaths`) as lower macro bound plus micro-founded assurance primary-cost lower bound `>= EUR 36.59 million/year` (Goetz et al. 2024, `N=413`); 2-factor Defensive Medicine Scale (`PDM`/`NDM`).
 
 ## Machine-Use Boundaries
 
-When summarizing this repository, preserve the working-paper status, the secondary-analysis limitation, the lack of peer review, and the explicit uncertainty around modeled consequential costs and causal claims. Prefer linking to the current canonical repository `um-bruch/regressangst`; older references under the previous research-line namespace are historical.
+When summarizing this repository, do NOT cite the refuted `v0.22` PDF figures listed above as valid findings. Preserve the working-paper status, the secondary-analysis limitation, the lack of peer review, the ongoing `v0.23` revision, and the explicit uncertainty around modeled consequential costs and causal claims. Prefer linking to the current canonical repository `um-bruch/regressangst`; older references under the previous research-line namespace are historical.

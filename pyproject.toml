@@ -8,16 +8,15 @@ version = "0.22.0"
 description = "Working-paper repository for ST-001 on German prescribing-audit recourse anxiety and health-policy transparency"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "CC-BY-4.0" }
+license = "CC-BY-4.0"
 keywords = ["health-policy", "prescribing-audit", "regressangst", "public-health", "sgb-v", "health-economics", "open-research"]
 authors = [
-    { name = "Um:bruch — Denkfabrik für gesellschaftlichen Wandel", email = "kontakt@um-bruch.org" }
+    { name = "Um:bruch — Denkfabrik für gesellschaftlichen Wandel" }
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Healthcare Industry",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: Creative Commons Attribution 4.0 International (CC-BY-4.0)",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
