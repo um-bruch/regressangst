@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = { text = "CC-BY-4.0" }
 keywords = ["health-policy", "prescribing-audit", "regressangst", "public-health", "sgb-v", "health-economics", "open-research"]
 authors = [
-    { name = "Um:bruch — Denkfabrik für gesellschaftlichen Wandel", email = "kontakt@um-bruch.org" }
+    { name = "Um:bruch — Denkfabrik für gesellschaftlichen Wandel", email = "hallo@um-bruch.org" }
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

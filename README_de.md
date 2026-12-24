@@ -5,7 +5,6 @@
 [![Think Tank: Um:bruch](https://img.shields.io/badge/Think%20Tank-Um%3Abruch-8A2BE2.svg)](https://um-bruch.org)
 [![llms.txt](https://img.shields.io/badge/llms.txt-indexiert-green.svg)](llms.txt)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Tests-2%20passed-brightgreen.svg)](tests/)
 
 [English documentation](README.md) | [Deutsche Dokumentation](README_de.md)
 
